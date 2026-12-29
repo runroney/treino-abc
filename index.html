@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="author" content="Roney Arruda">
-<meta name="theme-color" content="#ff5a2b">
+<meta name="theme-color" content="#16a34a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Treino ABC">
 <link rel="manifest" href="manifest.json">
@@ -17,7 +17,7 @@
    PICTURE: a propria ficha do dia, cartoes grandes com as bolinhas
    COLOUR and TYPE: grafite, giz e laranja forte; fonte do sistema em peso forte
    LAYOUT: uma coluna de 560px, abas Treino e Historico embaixo */
-:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#16181b);--card:light-dark(#fff,#202328);--ink:light-dark(#16181b,#f3f1ec);--mute:light-dark(#5d6168,#a3a8b0);--line:light-dark(#e2ded5,#2e3238);--acc:#ff5a2b;--ok:light-dark(#1f7a4d,#4cc98a);--warnbg:light-dark(#fff4c2,#3a3313);--warn:light-dark(#6b5600,#f2d36b);--err:light-dark(#b3261e,#ff8a80)}
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#16181b);--card:light-dark(#fff,#202328);--ink:light-dark(#16181b,#f3f1ec);--mute:light-dark(#5d6168,#a3a8b0);--line:light-dark(#e2ded5,#2e3238);--acc:#16a34a;--ok:light-dark(#1f7a4d,#4cc98a);--warnbg:light-dark(#fff4c2,#3a3313);--warn:light-dark(#6b5600,#f2d36b);--err:light-dark(#b3261e,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
@@ -85,6 +85,56 @@ h2{font-weight:800;font-size:22px;line-height:1.1;margin:18px 0 8px}
 .nav[hidden]{display:none}
 button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== layout v1.3 ===== */
+.wrap{padding-bottom:170px}
+.hero{display:flex;gap:14px;align-items:center;justify-content:space-between;background:#16181b;color:#f3f1ec;border-radius:22px;padding:18px 18px 16px;margin:2px 0 14px}
+.hero h1{color:#fff;font-size:34px;margin:2px 0 2px}
+.hero p{margin:0;color:#b9bdc4;font-size:14px}
+.kick{font-size:12px;font-weight:700;color:var(--acc);text-transform:none;letter-spacing:.02em}
+.hr{flex:none;position:relative;width:84px;text-align:center}
+.ring{width:84px;height:84px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7}.ring .rb{stroke:#2e3238}.ring .rf{stroke:var(--acc);stroke-linecap:round;transition:stroke-dashoffset .4s}
+.pct{position:absolute;top:28px;left:0;right:0;font-weight:800;font-size:18px;color:#fff}
+.hr small{display:block;color:#b9bdc4;font-size:12px;margin-top:2px}
+.pills{display:flex;gap:8px;margin-top:12px}
+.pill{position:relative;min-width:48px;height:44px;border-radius:12px;border:1.5px solid #3a3f46;background:transparent;color:#f3f1ec;font-weight:800;font-size:16px;cursor:pointer;padding:0 12px}
+.pill[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.pill i{position:absolute;top:-8px;right:-6px;font-style:normal;font-size:10px;font-weight:700;background:#fff;color:#16181b;border-radius:6px;padding:1px 5px}
+.hh{display:block}
+.lista{display:grid;gap:10px}
+.ex{margin:0;padding:14px;border-radius:18px}
+.ex .top{align-items:flex-start}
+.tt{flex:1}
+.tt h3{margin:3px 0 6px;font-size:17px;line-height:1.25;font-weight:800}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12.5px;font-weight:700;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.chip.soft{font-weight:600;color:var(--mute)}
+.note{margin:6px 0 0;font-size:12.5px;color:var(--acc);font-weight:600}
+.vid{flex:none;flex-direction:column;gap:3px;min-height:56px;width:60px;padding:4px 0;border-radius:14px;justify-content:center;font-size:11.5px;background:transparent;color:var(--ink)}
+.vid .yt{width:40px;height:40px;border-radius:50%;background:#e62117;display:grid;place-items:center;box-shadow:0 3px 8px rgba(230,33,23,.35)}
+.vid .yt svg{width:16px;height:16px;margin-left:2px;color:#fff}
+.ex .row{justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
+.ex .sets{margin:0;gap:7px}
+.set{width:42px;height:42px}
+.kg{display:flex;align-items:center;gap:0;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.kg label{display:flex;align-items:baseline;gap:2px;padding:0 2px}
+.kg input{width:50px;height:42px;border:0;background:transparent;text-align:right;padding:0;font-weight:800}
+.kg span{font-size:12px;color:var(--mute);padding-right:4px}
+.st{width:40px;height:42px;border:0;background:transparent;color:var(--ink);font-size:22px;font-weight:700;cursor:pointer}
+.st:active{background:var(--line)}
+.mini{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--ok);color:var(--ink);font:inherit;cursor:pointer;padding:10px 14px}
+.mini .n.ok{background:var(--ok);display:grid;place-items:center}.mini .n.ok svg{width:16px;height:16px;color:#fff}
+.mn{flex:1;font-weight:700;font-size:15px}
+.mr{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.bloco{display:flex;flex-direction:column;gap:0;margin:10px 2px 0;font-size:14px}
+.bloco b{font-size:15px}
+.barfin{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));z-index:8;background:var(--card);border-top:1px solid var(--line);padding:10px max(16px,calc(50vw - 264px));display:flex;gap:12px;align-items:center}
+.bf{flex:1;display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--mute)}
+.barfin .big{width:auto;flex:none;min-height:50px;padding:0 20px;margin:0;font-size:16px;border-radius:14px}
+.toast{position:sticky;top:8px;z-index:9}
+.ses{border-radius:16px;margin:0}
+@media(max-width:380px){.hero h1{font-size:28px}.hr,.ring{width:70px}.ring{height:70px}.pct{top:22px;font-size:16px}.set{width:38px;height:38px}.kg input{width:42px}}
 </style>
 </head>
 <body>
@@ -217,40 +267,42 @@ async function sincronizar(){
 
 /* ===== Telas ===== */
 function topo(){
-  return (DEMO?'<div class="demo"><span>Modo demonstração: os dados ficam só neste aparelho.</span><button id="ex">Carregar exemplo</button></div>':statusTxt())
-    +(aviso?`<div class="toast">${icoOk}${esc(aviso)}</div>`:'');
+  return (DEMO?'':statusTxt())+(aviso?`<div class="toast">${icoOk}${esc(aviso)}</div>`:'');
 }
 const ultima=id=>{for(const s of lista()){if(s.cargas&&s.cargas[id]!=null)return s}return null};
+const kgAtual=id=>{if(U.kg[id]!=null&&U.kg[id]!=='')return U.kg[id];const u=ultima(id);return u?fmt(u.cargas[id]):''};
+let abertos={};
+function anel(p){const r=26,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${r}" class="rb"/><circle cx="32" cy="32" r="${r}" class="rf" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}"/></svg><span class="pct">${p}%</span>`}
 function telaTreino(){
   const k=U.tab,d=T[k],px=proximo();
-  const seg='<div class="seg" role="group" aria-label="Escolher treino">'+ORD.map(x=>`<button data-t="${x}" aria-pressed="${x===k}">Treino ${x}${x===px?'<span class="dot">hoje</span>':''}</button>`).join('')+'</div>';
   let tot=0,fe=0;
+  d.e.forEach(x=>{tot+=x[2];fe+=(U.sets[x[0]]||[]).filter(Boolean).length});
+  const pct=tot?Math.round(fe/tot*100):0;
+  const pills=ORD.map(x=>`<button class="pill" data-t="${x}" aria-pressed="${x===k}">${x}${x===px?'<i>hoje</i>':''}</button>`).join('');
+  const hero=`<header class="hero"><div class="hl"><span class="kick">${k===px?'Treino de hoje':'Pela sequência, hoje é o '+px}</span><h1>Treino ${k}</h1><p>${esc(d.t)} · ${d.e.length} exercícios</p><div class="pills" role="group" aria-label="Escolher treino">${pills}</div></div><div class="hr">${anel(pct)}<small>${fe}/${tot} séries</small></div></header>`;
   const cards=d.e.map((x,i)=>{
-    const [id,nome,ns,rep,vid,nota,semKg,bloco]=x,on=U.sets[id]||[],n=on.filter(Boolean).length;tot+=ns;fe+=n;
+    const [id,nome,ns,rep,vid,nota,semKg,bloco]=x,on=U.sets[id]||[],n=on.filter(Boolean).length,done=n===ns;
+    const head=bloco?'<div class="bloco"><b>Bloco final</b><span>abdômen e quadril, emende um no outro</span></div>':'';
+    if(done&&!abertos[id])return head+`<button class="ex mini" data-abre="${id}"><span class="n ok">${icoOk}</span><span class="mn">${esc(nome)}</span><span class="mr">${ns}x ${esc(rep)}${!semKg&&kgAtual(id)?' · '+esc(kgAtual(id))+' kg':''}</span></button>`;
     const u=semKg?null:ultima(id);
     const bolas=Array.from({length:ns},(_,j)=>`<button class="set${on[j]?' on':''}" data-id="${id}" data-j="${j}" aria-label="Série ${j+1}" aria-pressed="${!!on[j]}">${j+1}</button>`).join('');
-    const kg=semKg?'':`<label class="kg">Carga <input inputmode="decimal" autocomplete="off" id="kg-${id}" data-kg="${id}" value="${esc(U.kg[id]!=null?U.kg[id]:(u?fmt(u.cargas[id]):''))}" placeholder="kg"></label>`;
-    const last=u?`<div class="last">Última vez: ${fmt(u.cargas[id])} kg em ${br(u.data)}</div>`:'';
-    return (bloco?'<div class="bloco">Bloco final <span>abdômen e quadril, emende um no outro sem descanso</span></div>':'')+
-      `<div class="ex${n===ns?' done':''}"><div class="top"><span class="n">${i+1}</span><div><div class="name">${esc(nome)}</div><div class="rx">${ns} séries de ${esc(rep)}</div>${nota?`<div class="note">${esc(nota)}</div>`:''}</div></div><div class="sets">${bolas}</div><div class="row"><a class="vid" href="${vurl(vid)}" target="_blank" rel="noopener">${icoPlay}Ver vídeo</a>${kg}${last}</div></div>`;
+    const kg=semKg?'':`<div class="kg"><button class="st" data-step="-1" data-for="${id}" aria-label="Diminuir carga">−</button><label><input inputmode="decimal" autocomplete="off" id="kg-${id}" data-kg="${id}" value="${esc(kgAtual(id))}" placeholder="0"><span>kg</span></label><button class="st" data-step="1" data-for="${id}" aria-label="Aumentar carga">+</button></div>`;
+    return head+`<article class="ex${done?' done':''}"><div class="top"><span class="n">${i+1}</span><div class="tt"><h3>${esc(nome)}</h3><div class="chips"><span class="chip">${ns} x ${esc(rep)}</span>${u?`<span class="chip soft">última: ${fmt(u.cargas[id])} kg</span>`:''}</div>${nota?`<p class="note">${esc(nota)}</p>`:''}</div><a class="vid" href="${vurl(vid)}" target="_blank" rel="noopener" aria-label="Ver vídeo de ${esc(nome)}"><span class="yt">${icoPlay}</span><span>Vídeo</span></a></div><div class="row"><div class="sets">${bolas}</div>${kg}</div></article>`;
   }).join('');
-  const pct=tot?Math.round(fe/tot*100):0;
-  return topo()+seg+`<h1>Treino ${k}</h1><p class="sub">${d.t}${k!==px?` · pela sequência, hoje é o ${px}`:''}</p>
-  <div class="prog"><span>${fe} de ${tot} séries</span><div class="meter"><i style="width:${pct}%"></i></div></div>${cards}
-  <button class="big${armado?' warn':''}" id="fin">${armado?`Faltam ${tot-fe} séries. Toque de novo pra finalizar`:'Finalizar treino'}</button>`;
+  return topo()+hero+`<main class="lista">${cards}</main><div class="barfin"><div class="bf"><span>${fe} de ${tot} séries</span><div class="meter"><i style="width:${pct}%"></i></div></div><button class="big${armado?' warn':''}" id="fin">${armado?`Faltam ${tot-fe}. Toque de novo`:'Finalizar treino'}</button></div>`;
 }
 function telaHist(){
   const l=lista();
   const sair=DEMO?'':`<button class="ghost${sairArmado?' warn':''}" id="sair">${sairArmado?(Object.keys(mem.fila).length?`Tem ${Object.keys(mem.fila).length} alterações não enviadas que vão se perder. Toque de novo pra sair`:'Toque de novo pra sair'):'Sair da conta'}${sairArmado?'':` <small style="color:var(--mute)">(${esc(logado)})</small>`}</button>`;
-  if(!l.length)return topo()+'<h1>Histórico</h1><div class="empty">Nenhum treino finalizado ainda.<br>Quando tocar em "Finalizar treino", ele aparece aqui.</div>'+sair;
-  return topo()+'<h1>Histórico</h1><p class="sub">'+l.length+(l.length>1?' treinos finalizados':' treino finalizado')+'</p>'+l.map(s=>{
+  if(!l.length)return topo()+'<header class="hero hh"><div class="hl"><span class="kick">Sua evolução</span><h1>Histórico</h1></div></header><div class="empty">Nenhum treino finalizado ainda.<br>Quando tocar em "Finalizar treino", ele aparece aqui.</div>'+sair;
+  return topo()+'<header class="hero hh"><div class="hl"><span class="kick">Sua evolução</span><h1>Histórico</h1><p>'+l.length+(l.length>1?' treinos finalizados':' treino finalizado')+'</p></div></header><main class="lista">'+l.map(s=>{
     const t=T[s.treino];if(!t)return '';
     const linhas=t.e.filter(x=>s.cargas&&s.cargas[x[0]]!=null).map(x=>{
       const ant=l.find(o=>o.id!==s.id&&(o.data+(o.criado||''))<(s.data+(s.criado||''))&&o.cargas&&o.cargas[x[0]]!=null);
       const dif=ant?s.cargas[x[0]]-ant.cargas[x[0]]:0;
       return `<tr><td>${esc(x[1])}</td><td>${fmt(s.cargas[x[0]])} kg${dif>0?` <span style="color:var(--ok)">+${fmt(dif)}</span>`:dif<0?` <span style="color:var(--mute)">${fmt(dif)}</span>`:''}</td></tr>`}).join('');
     return `<details class="ses" data-s="${esc(s.id)}"${delArmado===s.id?' open':''}><summary><span class="tag">${esc(s.treino)}</span><span><span class="d">${sem(s.data)}, ${br(s.data)}</span><br><span class="s">${esc(t.t)} · ${s.feitas} de ${s.total} séries</span></span></summary>${linhas?`<table>${linhas}</table>`:'<p class="s" style="padding:0 14px">Sem carga anotada.</p>'}<button class="ghost del${delArmado===s.id?' warn':''}" data-del="${esc(s.id)}">${delArmado===s.id?'Toque de novo pra excluir':'Excluir este treino'}</button></details>`;
-  }).join('')+sair;
+  }).join('')+'</main>'+sair;
 }
 function telaLogin(msg){
   nav.hidden=true;
@@ -273,12 +325,12 @@ function render(){
 function finalizar(){
   const k=U.tab,d=T[k];let tot=0,fe=0;const cargas={};
   for(const x of d.e){tot+=x[2];fe+=(U.sets[x[0]]||[]).filter(Boolean).length;
-    if(!x[6]){const el=document.getElementById('kg-'+x[0]);const v=num(el?el.value:'');if(!isNaN(v)&&v>=0)cargas[x[0]]=v}}
+    if(!x[6]){const v=num(kgAtual(x[0]));if(!isNaN(v)&&v>=0)cargas[x[0]]=v}}
   if(fe<tot&&!armado){armado=true;render();return}
   armado=false;
   const agora=new Date().toISOString();
   salvar(uid(),{data:hoje(),criado:agora,treino:k,feitas:fe,total:tot,cargas},false);
-  for(const x of d.e){delete U.sets[x[0]];delete U.kg[x[0]]}
+  for(const x of d.e){delete U.sets[x[0]];delete U.kg[x[0]]}abertos={};
   U.tab=proximo();U.auto=true;U.view='treino';gravarU();
   aviso=`Treino ${k} salvo no histórico`;render();window.scrollTo({top:0});
   clearTimeout(window._av);window._av=setTimeout(()=>{aviso='';render()},4000);
@@ -292,7 +344,9 @@ function exemplo(){
 }
 app.addEventListener('click',e=>{
   const t=e.target.closest('[data-t]');if(t){U.tab=t.dataset.t;U.auto=false;armado=false;gravarU();render();window.scrollTo({top:0});return}
-  const b=e.target.closest('.set');if(b){const a=U.sets[b.dataset.id]||[];a[+b.dataset.j]=!a[+b.dataset.j];U.sets[b.dataset.id]=a;armado=false;gravarU();render();return}
+  const b=e.target.closest('.set');if(b){const a=U.sets[b.dataset.id]||[];a[+b.dataset.j]=!a[+b.dataset.j];U.sets[b.dataset.id]=a;delete abertos[b.dataset.id];armado=false;gravarU();render();return}
+  const ab=e.target.closest('[data-abre]');if(ab){abertos[ab.dataset.abre]=1;render();return}
+  const stp=e.target.closest('[data-step]');if(stp){const id=stp.dataset.for;let v=num(kgAtual(id));if(isNaN(v))v=0;const inc=v<10?1:2.5;v=Math.max(0,Math.round((v+(+stp.dataset.step)*inc)*10)/10);U.kg[id]=fmt(v);gravarU();render();return}
   if(e.target.closest('#fin')){finalizar();return}
   if(e.target.closest('#ex')){exemplo();return}
   const dl=e.target.closest('[data-del]');if(dl){const id=dl.dataset.del;if(delArmado!==id){delArmado=id;render();return}delArmado='';salvar(id,mem.sessoes[id]||{},true);render();return}
