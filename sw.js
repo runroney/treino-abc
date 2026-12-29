@@ -1,5 +1,5 @@
 // Treino ABC: guarda os arquivos no aparelho pra abrir sem internet
-const CACHE = 'treinoabc-v1-1';
+const CACHE = 'treinoabc-v1-2';
 const ARQUIVOS = ['./', './index.html', './config.js', './supabase.js', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
@@ -24,3 +24,4 @@ self.addEventListener('fetch', e => {
     return hit || rede;
   })));
 });
+
