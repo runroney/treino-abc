@@ -103,11 +103,11 @@ const Y='https://www.youtube.com/watch?v=';
 const ESQ='Unilateral: comece pela esquerda';
 const T={
 A:{t:'Peito, ombro, tríceps',e:[
-['a1','Supino reto na máquina unilateral',3,'10 cada braço','https://www.youtube.com/shorts/Abnqe0YisNI',ESQ],
-['a2','Supino inclinado na máquina',4,'10','bZtXNt7gbPY'],
+['a1','Supino reto no smith',4,'10','uEw1E8tHvEY'],
+['a2','Supino inclinado no smith',4,'10','D_h6XI_YxhA'],
 ['a3','Voador',4,'12','zEcIgGm7fxU'],
 ['a4','Crossover polia alta',3,'12','Ixx_nBb1yqo'],
-['a5','Desenvolvimento na máquina',3,'10','oBF4YIwh_w8'],
+['a5','Desenvolvimento no smith, sentado',3,'10','kjVYH4k5wDU'],
 ['a6','Tríceps corda na polia',3,'12','7le1JRUUagM'],
 ['a7','Tríceps pulley com barra',3,'12','76cR4XynXKw'],
 ['a8','Prancha',3,'30s','thZZtS9gapk','',1,1],
@@ -122,7 +122,7 @@ B:{t:'Perna e quadril',e:[
 ['b5','Cadeira adutora',3,'15','goQVyEGMYMM'],
 ['b6','Abdução deitado com caneleira',3,'15 cada lado','fjsh0NATX_w','Comece pela esquerda'],
 ['b7','Cadeira extensora unilateral',3,'12 cada perna','Os_byCyi6MI','Carga leve e amplitude curta (joelho). Comece pela esquerda'],
-['b8','Abdominal na máquina, sentado',3,'15','ufmrxgXjJMI','',0,1],
+['b8','Abdominal supra no colchonete',3,'15','jIzXV7aj0GU','',1,1],
 ['b9','Prancha lateral',3,'20s cada lado','A0RGKVDnUok','',1]]},
 C:{t:'Costas, ombro, bíceps',e:[
 ['c1','Puxada frente com triângulo',4,'10','WBqGN2Po9Z8'],
@@ -289,7 +289,7 @@ function finalizar(){
   clearTimeout(window._av);window._av=setTimeout(()=>{aviso='';render()},4000);
 }
 function exemplo(){
-  const dias=[6,4,2],kgs={a1:15,a2:25,a3:35,a4:10,a5:20,a6:15,a7:20,a11:2,b1:15,b2:12,b4:40,b5:40,b6:2,b7:10,b8:20,c1:40,c2:20,c3:30,c4:15,c5:6,c6:20,c7:7,c8:8,c9:40,c10:2};
+  const dias=[6,4,2],kgs={a1:30,a2:25,a3:35,a4:10,a5:20,a6:15,a7:20,a11:2,b1:15,b2:12,b4:40,b5:40,b6:2,b7:10,b8:20,c1:40,c2:20,c3:30,c4:15,c5:6,c6:20,c7:7,c8:8,c9:40,c10:2};
   ORD.forEach((k,i)=>{const dt=new Date();dt.setDate(dt.getDate()-dias[i]);const ds=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
     const c={};T[k].e.forEach(x=>{if(!x[6]&&kgs[x[0]]!=null)c[x[0]]=kgs[x[0]]});const tot=T[k].e.reduce((a,x)=>a+x[2],0);
     mem.sessoes['ex'+k]={data:ds,criado:dt.toISOString(),treino:k,feitas:tot,total:tot,cargas:c}});
